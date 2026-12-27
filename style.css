@@ -1,0 +1,342 @@
+/* ========================= */
+/* BASE STYLES               */
+/* ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 48px 16px;
+  background: #eef2ff;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+/* ========================= */
+/* APP AND HEADING           */
+/* ========================= */
+
+main {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgb(30 41 59 / 10%);
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: 28px;
+}
+
+/* ========================= */
+/* FORM AND TEXT INPUT       */
+/* ========================= */
+
+#task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#task-form > label {
+  width: 100%;
+  font-weight: bold;
+}
+
+#task-input,
+.task-edit-input {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: white;
+  color: #1e293b;
+  font: inherit;
+}
+
+#task-input {
+  flex: 1;
+}
+
+/* ========================= */
+/* BUTTONS AND FOCUS         */
+/* ========================= */
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #4338ca;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3730a3;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 3px;
+}
+
+/* ========================= */
+/* COUNTER AND EMPTY MESSAGE */
+/* ========================= */
+
+#task-count {
+  margin: 20px 0 12px;
+  color: #475569;
+  font-size: 14px;
+}
+
+#empty-message {
+  margin: 24px 0 0;
+  color: #64748b;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ========================= */
+/* TASK FILTERS              */
+/* ========================= */
+
+#task-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#task-filters button {
+  padding: 8px 14px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+#task-filters button:hover {
+  background: #cbd5e1;
+}
+
+#task-filters button[aria-pressed="true"] {
+  background: #4338ca;
+  color: white;
+}
+
+/* ========================= */
+/* TASK LIST                 */
+/* ========================= */
+
+#task-list {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.task-text {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* ========================= */
+/* CHECKBOXES AND COMPLETED  */
+/* ========================= */
+
+.task-label input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #4338ca;
+  cursor: pointer;
+}
+
+.task-label input:checked + .task-text {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+/* ========================= */
+/* TASK ACTIONS              */
+/* ========================= */
+
+.task-actions,
+.edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-actions button,
+.edit-actions button {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* ========================= */
+/* EDIT BUTTONS              */
+/* ========================= */
+
+.button-edit {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.button-edit:hover {
+  background: #cbd5e1;
+}
+
+/* ========================= */
+/* SAVE BUTTONS              */
+/* ========================= */
+
+.button-save {
+  background: #4338ca;
+  color: white;
+}
+
+.button-save:hover {
+  background: #3730a3;
+}
+
+/* ========================= */
+/* CANCEL BUTTONS            */
+/* ========================= */
+
+.button-cancel {
+  background: transparent;
+  color: #475569;
+}
+
+.button-cancel:hover {
+  background: #e2e8f0;
+}
+
+/* ========================= */
+/* DELETE BUTTONS            */
+/* ========================= */
+
+.button-delete {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.button-delete:hover {
+  background: #fecaca;
+}
+
+/* ========================= */
+/* EDIT FORM                 */
+/* ========================= */
+
+.task-edit-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+}
+
+.task-edit-input {
+  width: 100%;
+}
+
+/* ========================= */
+/* MOBILE STYLES             */
+/* ========================= */
+
+@media (max-width: 480px) {
+  main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  #task-form > button {
+    width: 100%;
+  }
+
+  .task-label {
+    flex-basis: 100%;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ========================= */
+/* TASK CATEGORIES           */
+/* ========================= */
+
+#task-category,
+#category-filter {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: white;
+  color: #1e293b;
+  font: inherit;
+}
+
+select:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 3px;
+}
+
+.task-category {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ========================= */
+/* CATEGORY FILTER           */
+/* ========================= */
+
+label[for="category-filter"] {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: bold;
+}

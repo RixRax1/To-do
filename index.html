@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <title>To do</title>
+  </head>
+  <body>
+    <main>
+      <h1>Min oppgaveliste</h1>
+
+      <form id="task-form">
+        <label for="task-input">Ny oppgave</label>
+        <input
+          id="task-input"
+          type="text"
+          placeholder="Hva skal du gjøre?"
+          required
+        />
+
+        <label for="task-category">Kategori</label>
+
+        <select id="task-category">
+          <option value="Annet">Annet</option>
+          <option value="Frukt">Frukt</option>
+          <option value="Grønnsaker">Grønnsaker</option>
+          <option value="Kjøtt">Kjøtt</option>
+          <option value="Fisk">Fisk</option>
+          <option value="Meieri">Meieri</option>
+          <option value="Tørrvarer">Tørrvarer</option>
+        </select>
+
+        <button type="submit">Legg til</button>
+      </form>
+
+      <p id="task-count" aria-live="polite">0 oppgaver igjen</p>
+      <div id="task-filters" role="group" aria-label="Filtrer oppgaver">
+        <button type="button" data-filter="all" aria-pressed="true">
+          Alle
+        </button>
+        <button type="button" data-filter="active" aria-pressed="false">
+          Aktive
+        </button>
+        <button type="button" data-filter="completed" aria-pressed="false">
+          Ferdige
+        </button>
+      </div>
+
+      <label for="category-filter">Vis kategori</label>
+
+      <select id="category-filter">
+        <option value="all">Alle kategorier</option>
+        <option value="Annet">Annet</option>
+        <option value="Frukt">Frukt</option>
+        <option value="Grønnsaker">Grønnsaker</option>
+        <option value="Kjøtt">Kjøtt</option>
+        <option value="Fisk">Fisk</option>
+        <option value="Meieri">Meieri</option>
+        <option value="Tørrvarer">Tørrvarer</option>
+      </select>
+
+      <ul id="task-list"></ul>
+
+      <p id="empty-message" hidden></p>
+
+      <div id="undo-message" hidden>
+        <p role="status">Oppgaven ble slettet.</p>
+        <button id="undo-button" type="button">Angre</button>
+      </div>
+    </main>
+  </body>
+</html>
