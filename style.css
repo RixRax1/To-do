@@ -1,4 +1,57 @@
 /* ========================= */
+/* VARIABLES                 */
+/* ========================= */
+
+:root {
+  --color-background: #eef2ff;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8fafc;
+
+  --color-text: #1e293b;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --color-text-completed: #64748b;
+
+  --color-primary: #4338ca;
+  --color-primary-hover: #3730a3;
+  --color-primary-soft: #e0e7ff;
+  --color-focus: #818cf8;
+
+  --color-neutral: #e2e8f0;
+  --color-neutral-hover: #cbd5e1;
+  --color-border: #e2e8f0;
+  --color-input-border: #94a3b8;
+
+  --color-danger-background: #fee2e2;
+  --color-danger-hover: #fecaca;
+  --color-danger-text: #991b1b;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 20px;
+
+  --font-family: Arial, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-base: 16px;
+  --font-size-heading: 28px;
+  --font-size-heading-mobile: 24px;
+
+  --app-width: 560px;
+  --checkbox-size: 20px;
+  --shadow-card: 0 12px 36px rgb(30 41 59 / 10%);
+}
+
+/* ========================= */
 /* BASE STYLES               */
 /* ========================= */
 
@@ -13,10 +66,11 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 48px 16px;
-  background: #eef2ff;
-  color: #1e293b;
-  font-family: Arial, sans-serif;
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
 }
 
 /* ========================= */
@@ -25,17 +79,17 @@ body {
 
 main {
   width: 100%;
-  max-width: 560px;
+  max-width: var(--app-width);
   margin: 0 auto;
-  padding: 32px;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 12px 36px rgb(30 41 59 / 10%);
+  padding: var(--spacing-2xl);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
 }
 
 h1 {
-  margin: 0 0 28px;
-  font-size: 28px;
+  margin: 0 0 var(--spacing-xl);
+  font-size: var(--font-size-heading);
 }
 
 /* ========================= */
@@ -45,7 +99,7 @@ h1 {
 #task-form {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--spacing-sm);
 }
 
 #task-form > label {
@@ -54,18 +108,24 @@ h1 {
 }
 
 #task-input,
-.task-edit-input {
+.task-edit-input,
+#task-category,
+#category-filter {
   min-width: 0;
-  padding: 12px;
-  border: 1px solid #94a3b8;
-  border-radius: 8px;
-  background: white;
-  color: #1e293b;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
   font: inherit;
 }
 
 #task-input {
-  flex: 1;
+  flex: 1 1 200px;
+}
+
+#task-input::placeholder {
+  color: var(--color-text-completed);
 }
 
 /* ========================= */
@@ -73,23 +133,24 @@ h1 {
 /* ========================= */
 
 button {
-  padding: 12px 16px;
+  padding: var(--spacing-md) var(--spacing-lg);
   border: none;
-  border-radius: 8px;
-  background: #4338ca;
-  color: white;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   font-weight: bold;
   cursor: pointer;
 }
 
 button:hover {
-  background: #3730a3;
+  background: var(--color-primary-hover);
 }
 
 input:focus-visible,
-button:focus-visible {
-  outline: 3px solid #818cf8;
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -98,14 +159,14 @@ button:focus-visible {
 /* ========================= */
 
 #task-count {
-  margin: 20px 0 12px;
-  color: #475569;
-  font-size: 14px;
+  margin: var(--spacing-xl) 0 var(--spacing-md);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
 }
 
 #empty-message {
-  margin: 24px 0 0;
-  color: #64748b;
+  margin: var(--spacing-xl) 0 0;
+  color: var(--color-text-completed);
   line-height: 1.6;
   text-align: center;
 }
@@ -117,22 +178,52 @@ button:focus-visible {
 #task-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 #task-filters button {
-  padding: 8px 14px;
-  background: #e2e8f0;
-  color: #334155;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-neutral);
+  color: var(--color-text-secondary);
 }
 
 #task-filters button:hover {
-  background: #cbd5e1;
+  background: var(--color-neutral-hover);
 }
 
 #task-filters button[aria-pressed="true"] {
-  background: #4338ca;
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+/* ========================= */
+/* TASK CATEGORIES           */
+/* ========================= */
+
+#task-category,
+#category-filter {
+  width: 100%;
+}
+
+.task-category {
+  max-width: 100%;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* ========================= */
+/* CATEGORY FILTER           */
+/* ========================= */
+
+label[for="category-filter"] {
+  display: block;
+  margin: var(--spacing-xl) 0 var(--spacing-sm);
+  font-weight: bold;
 }
 
 /* ========================= */
@@ -141,8 +232,8 @@ button:focus-visible {
 
 #task-list {
   display: grid;
-  gap: 12px;
-  margin: 24px 0 0;
+  gap: var(--spacing-md);
+  margin: var(--spacing-xl) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -151,19 +242,19 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 14px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
 }
 
 .task-label {
   display: flex;
   align-items: center;
-  flex: 1;
+  flex: 1 1 140px;
   min-width: 0;
-  gap: 10px;
+  gap: var(--spacing-sm);
   cursor: pointer;
 }
 
@@ -178,15 +269,15 @@ button:focus-visible {
 
 .task-label input[type="checkbox"] {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
   margin: 0;
-  accent-color: #4338ca;
+  accent-color: var(--color-primary);
   cursor: pointer;
 }
 
 .task-label input:checked + .task-text {
-  color: #64748b;
+  color: var(--color-text-completed);
   text-decoration: line-through;
 }
 
@@ -198,13 +289,13 @@ button:focus-visible {
 .edit-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .task-actions button,
 .edit-actions button {
-  padding: 8px 12px;
-  font-size: 14px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-md);
 }
 
 /* ========================= */
@@ -212,12 +303,12 @@ button:focus-visible {
 /* ========================= */
 
 .button-edit {
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--color-neutral);
+  color: var(--color-text-secondary);
 }
 
 .button-edit:hover {
-  background: #cbd5e1;
+  background: var(--color-neutral-hover);
 }
 
 /* ========================= */
@@ -225,12 +316,12 @@ button:focus-visible {
 /* ========================= */
 
 .button-save {
-  background: #4338ca;
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 
 .button-save:hover {
-  background: #3730a3;
+  background: var(--color-primary-hover);
 }
 
 /* ========================= */
@@ -239,11 +330,11 @@ button:focus-visible {
 
 .button-cancel {
   background: transparent;
-  color: #475569;
+  color: var(--color-text-muted);
 }
 
 .button-cancel:hover {
-  background: #e2e8f0;
+  background: var(--color-neutral);
 }
 
 /* ========================= */
@@ -251,12 +342,12 @@ button:focus-visible {
 /* ========================= */
 
 .button-delete {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--color-danger-background);
+  color: var(--color-danger-text);
 }
 
 .button-delete:hover {
-  background: #fecaca;
+  background: var(--color-danger-hover);
 }
 
 /* ========================= */
@@ -266,9 +357,9 @@ button:focus-visible {
 .task-edit-form {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 1 1 100%;
   min-width: 0;
-  gap: 10px;
+  gap: var(--spacing-sm);
 }
 
 .task-edit-input {
@@ -276,16 +367,48 @@ button:focus-visible {
 }
 
 /* ========================= */
+/* UNDO MESSAGE              */
+/* ========================= */
+
+#undo-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-soft);
+}
+
+#undo-message p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+#undo-button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-md);
+}
+
+/* ========================= */
 /* MOBILE STYLES             */
 /* ========================= */
 
 @media (max-width: 480px) {
+  body {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
   main {
-    padding: 20px;
+    padding: var(--spacing-lg);
   }
 
   h1 {
-    font-size: 24px;
+    font-size: var(--font-size-heading-mobile);
   }
 
   #task-form > button {
@@ -300,43 +423,4 @@ button:focus-visible {
     width: 100%;
     justify-content: flex-end;
   }
-}
-
-/* ========================= */
-/* TASK CATEGORIES           */
-/* ========================= */
-
-#task-category,
-#category-filter {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #94a3b8;
-  border-radius: 8px;
-  background: white;
-  color: #1e293b;
-  font: inherit;
-}
-
-select:focus-visible {
-  outline: 3px solid #818cf8;
-  outline-offset: 3px;
-}
-
-.task-category {
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: #e0e7ff;
-  color: #3730a3;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-/* ========================= */
-/* CATEGORY FILTER           */
-/* ========================= */
-
-label[for="category-filter"] {
-  display: block;
-  margin: 20px 0 8px;
-  font-weight: bold;
 }
