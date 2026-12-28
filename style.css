@@ -3,7 +3,7 @@
 /* ========================= */
 
 :root {
-  --color-background: #eef2ff;
+  --color-background: #d9e2ff;
   --color-surface: #ffffff;
   --color-surface-soft: #f8fafc;
 
@@ -12,8 +12,8 @@
   --color-text-muted: #475569;
   --color-text-completed: #64748b;
 
-  --color-primary: #4338ca;
-  --color-primary-hover: #3730a3;
+  --color-primary: #ea5fee;
+  --color-primary-hover: #cf8bf9;
   --color-primary-soft: #e0e7ff;
   --color-focus: #818cf8;
 
